@@ -5,7 +5,7 @@ const ctx = canvas.getContext("2d");
 const CANVAS_WIDTH = (canvas.width = 500);
 const CANVAS_HEIGHT = (canvas.height = 1000);
 
-const numberOfEnemies = 20;
+const numberOfEnemies = 200;
 
 const enemiesArray = [];
 
@@ -34,11 +34,16 @@ class Enemy {
     this.frame = 0;
     this.flapSpeed = Math.floor(Math.random() * 3 + 1);
     this.angle = 0;
-    this.angleSpeed = Math.random() * 0.2;
-    this.curve = Math.random() * 7;
+    this.angleSpeed = Math.random() * 1 + 0.5;
+    this.curve = Math.random() * 200 + 50;
   }
   update() {
-    // this.x -= this.speed;
+    this.x =
+      (canvas.width / 2) * Math.sin((this.angle * Math.PI) / 90) +
+      (canvas.width / 2 - this.width / 2);
+    this.y =
+      (canvas.height / 2) * Math.cos((this.angle * Math.PI) / 360) +
+      (canvas.height / 2 - this.height / 2);
     // this.y += this.curve * Math.sin(this.angle);
     this.angle += this.angleSpeed;
     if (this.x + this.width < 0) this.x = CANVAS_WIDTH;
